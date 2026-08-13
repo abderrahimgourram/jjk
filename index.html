@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحبك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0005 0%, #290014 50%, #17000b 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    padding: 60px 100px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(255, 0, 85, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    animation: floatCard 4s ease-in-out infinite;
+    z-index: 10;
+    position: relative;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,51,102,0.15) 0%, transparent 60%);
+    z-index: -1;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.main-icon {
+    font-size: 5rem;
+    display: inline-block;
+    background: -webkit-linear-gradient(45deg, #ff0055, #ff6699);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heartbeat 1.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 85, 0.6));
+}
+
+h1 {
+    color: #ffffff;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 7rem;
+    margin: 20px 0;
+    text-shadow: 0 0 20px rgba(255, 51, 102, 0.8), 0 0 40px rgba(255, 51, 102, 0.4);
+    letter-spacing: 5px;
+}
+
+p {
+    color: #ffb3c6;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.heart {
+    position: absolute;
+    bottom: -100px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff3366"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center/contain;
+    filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.5));
+    animation: floatUp linear infinite;
+    z-index: 1;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.3); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.5) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .glass-card { padding: 40px 30px; }
+    h1 { font-size: 5rem; }
+    .main-icon { font-size: 4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="main-icon">❤</div>
+    <h1>أحبك</h1>
+    <p>نبض قلبي وكل حياتي</p>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    const size = Math.random() * 30 + 15;
+    heart.style.width = size + "px";
+    heart.style.height = size + "px";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 4 + 4 + "s";
+    const opacity = Math.random() * 0.5 + 0.3;
+    heart.style.opacity = opacity;
+    document.body.appendChild(heart);
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+setInterval(createHeart, 300);
+</script>
+</body>
+</html>
